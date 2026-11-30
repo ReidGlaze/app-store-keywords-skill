@@ -164,6 +164,22 @@ Play has no keyword field and publishes no search volume. It reads the title (30
 
 **Save, don't send.** In the default store listing editor: fill the fields, Next, Save. That stores the change in Publishing overview "ready to send for review". Sending for review is a separate step the user approves.
 
+### 10. Other countries and languages
+
+Run the method again for each country. A localized keyword field is researched in that country's store, not translated from the English one.
+
+- **Start from local words, not translations.** Seed from what people there type: local App Store autocomplete and results (`collect_candidates.py` uses the US store, so query `https://itunes.apple.com/search?term=<seed>&country=<cc>&entity=software` for each country), the names and subtitles of the apps that lead those results, Play autocomplete with `hl` and `gl` set to the country, and Trends for the country. A literal translation is one candidate among many. Everyday words often beat the clinical term, and a translated word can mean something else locally ("flexao" in Brazil is mostly push-ups).
+- **Apple Ads' popularity report can't rank niche terms in small storefronts.** The top-500 list per genre is head terms and brands, and a niche sits entirely below its floor. Say so, and lean on local App Store results, rival apps, Play autocomplete and Play ranks, Trends, and Astro.
+- **Russia:** Apple Ads does not operate there, so there is no report and no 1-5 scale. Astro shows "Apple doesn't provide most searched keywords" for Russia and its popularity there is an estimate with no Apple search data behind it. Treat Russian popularity as weak and weigh results counts and rival apps more.
+- **Astro per country:** select the app, ⌘L, type the country name, click its row, then ⌘K and add keywords as in step 5. Each store keeps its own list and scores. In the database the store is `ZKEYWORD.ZSTORE` (`mx`, `br`, `vn`, `ru`); add `and k.ZSTORE='mx'` to the query.
+- **Check accented and unaccented spellings as separate keywords in Astro.** They score differently and the app can rank for one and not the other: in Mexico "goniometro" scored popularity 27 and "goniómetro" 5, and the app ranked only for the accented form.
+- **Leave accents out of the keyword field** where the unaccented spelling is how people type it (Spanish, Portuguese). The field is 100 bytes and an accented letter is two. Vietnamese and Russian have no shorter spelling: count bytes, not characters (a Cyrillic letter is two bytes, a Vietnamese letter with marks two or three).
+- **Spanish (Mexico) metadata is also indexed in the US store.** The es-MX keyword field is a second 100 bytes for US search, so don't repeat English words that are already in the English (US) name, subtitle or keyword field. Check Apple's current table of which localizations each storefront indexes before relying on other pairs.
+- **Astro's own Suggestions (⌘O) were noise in small stores** (unrelated words, or none). Record what it offered and move on. Its competitor lookup in that panel stays set to the last app entered, so set it back.
+- **If Astro's Add App search can't find a live app** (it returned nothing by name, developer or URL in November 2026), score the words on a temporary entry for popularity and difficulty, and take positions from Apple's public search: `https://itunes.apple.com/search?term=<kw>&country=<cc>&entity=software&limit=200`, the app's index in the results. Keep about three seconds between calls. On an app Astro did track, these positions matched Astro's or were within a few places. Label them as Apple search positions, not Astro's.
+- **A search that returns no apps, or a handful,** means the word costs nothing to rank for and has little or no demand. Keep such words only when the keyword field has spare bytes.
+- **Driving Astro's window:** an Astro update can relaunch the app and change the window size mid-run. Before each click check that Astro is frontmost and that the point is inside one of its windows, or the click and the typing after it land in whatever app is behind.
+
 ## Output
 
 - `keywords.csv` with the scores, sources and dates, plus the downloaded report and candidate files next to it.
