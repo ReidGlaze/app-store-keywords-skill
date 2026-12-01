@@ -68,6 +68,25 @@ Writes `candidates-autocomplete.csv` (App Store search suggestions per seed, US)
 - **Screenshot captions** are only in the images. The lookup endpoint (`https://itunes.apple.com/lookup?id=<id>&country=us`) returns `screenshotUrls`; download the first six per app, join them into a contact sheet (`ffmpeg ... hstack`), and read the captions from the image. Note which competitor claims the app can't honestly make.
 - Add the terms already in the listing and plain descriptions of what the app does, then score everything in step 3.
 
+### 4b. Widen the candidate list before scoring
+
+The seed list holds the obvious terms. Before scoring, add the words people use that you would not think of. Do this once per locale.
+
+- **Reviews.** Read local reviews of the app and of the top 5 rivals in that store and note the words reviewers use for the problem and the task.
+- **Forums and Q&A sites** in that language: lay terms, abbreviations, regional spellings.
+- **Top 10-20 local rival listings.** Collect the words in their names, subtitles and Play descriptions. Note when another category owns a word: snore apps own the night words, so a cough app gains little from them.
+- **Brainstorm** synonyms, symptoms, use cases and unaccented spellings.
+- **Drop off-intent words:** pain relief, disease names, remedies, brands.
+
+Score the new words the same way as the seeds (steps 3 and 5) and report them in a dated "Wider pass" section next to the first results. Change metadata only where a new word clearly beats one already in use.
+
+Lessons from the November 2026 run:
+
+- Long lay phrases return 0 App Store results. Split them into single words and score those; the keyword field combines them.
+- Play autocomplete shows whether a phrase is typed at all. Check a phrase there before spending a title or short-description slot on it.
+- An English Play listing can already rank for local phrases. Find which ones (the rank check in step 9) and keep those phrases in the translated description so the rank is not lost.
+- Generic single words (counter, meter, night, digital) return 150-200 unrelated apps. They are worth a slot only as half of a phrase whose other half is already in the listing.
+
 ### 5. Astro: difficulty and current rank
 
 Astro does not need to be tracking a word already. Add every candidate to the app in Astro, let it score them, then read the scores.
@@ -178,7 +197,7 @@ Run the method again for each country. A localized keyword field is researched i
 - **Astro's own Suggestions (⌘O) were noise in small stores** (unrelated words, or none). Record what it offered and move on. Its competitor lookup in that panel stays set to the last app entered, so set it back.
 - **If Astro's Add App search can't find a live app** (it returned nothing by name, developer or URL in November 2026), score the words on a temporary entry for popularity and difficulty, and take positions from Apple's public search: `https://itunes.apple.com/search?term=<kw>&country=<cc>&entity=software&limit=200`, the app's index in the results. Keep about three seconds between calls. On an app Astro did track, these positions matched Astro's or were within a few places. Label them as Apple search positions, not Astro's.
 - **A search that returns no apps, or a handful,** means the word costs nothing to rank for and has little or no demand. Keep such words only when the keyword field has spare bytes.
-- **Driving Astro's window:** an Astro update can relaunch the app and change the window size mid-run. Before each click check that Astro is frontmost and that the point is inside one of its windows, or the click and the typing after it land in whatever app is behind.
+- **Driving Astro's window:** an Astro update can relaunch the app and change the window size mid-run. The window can also move between sessions, so read its position each time and offset the click points. With the Mac's screen locked no app can be brought to the front; take ranks from Apple's public search and leave Astro's scores as pending. Before each click check that Astro is frontmost and that the point is inside one of its windows, or the click and the typing after it land in whatever app is behind.
 
 ## Output
 
